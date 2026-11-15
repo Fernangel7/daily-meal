@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Meal - Loncherías y Cafeterías Universitarias</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============================================== -->
+  <!-- BARRA DE NAVEGACIÓN PRINCIPAL                  -->
+  <!-- ============================================== -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand-group" id="nav-brand" style="cursor: pointer;">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Daily Meal</span>
+          <span class="brand-sub">Loncherías Universitarias</span>
+        </div>
+      </div>
+
+      <!-- Selector de Lonchería Activa -->
+      <div class="store-selector-wrapper">
+        <span class="store-selector-label">Lonchería:</span>
+        <select id="select-tienda" class="store-select">
+          <option value="">Cargando loncherías...</option>
+        </select>
+      </div>
+
+      <!-- Links de Navegación por Módulos -->
+      <nav class="nav-links">
+        <button id="nav-btn-menu" class="nav-item active">🍽️ Menú</button>
+        <button id="nav-btn-pedidos" class="nav-item">📋 Mis pedidos</button>
+        <button id="nav-btn-seguimiento" class="nav-item nav-live hidden">
+          <span class="live-indicator"></span> En curso
+        </button>
+        <button id="nav-btn-cocina" class="nav-item">🍳 Cocina &amp; Despacho</button>
+        <button id="nav-btn-inventario" class="nav-item">📦 Inventario &amp; Menú</button>
+        <button id="nav-btn-metricas" class="nav-item">📊 Métricas</button>
+        <button id="nav-btn-admin" class="nav-item">🏛️ Admin</button>
+
+        <div class="backend-status-pill" id="backend-status">
+          <span class="status-dot"></span> <span id="status-text">Conectando...</span>
+        </div>
+
+        <!-- Usuario Activo & Cambio de Rol -->
+        <div class="user-badge-wrapper" id="user-profile-badge" title="Haz clic para cambiar de rol o iniciar sesión">
+          <div class="user-avatar" id="user-avatar-btn">UT</div>
+          <span class="user-role-label" id="user-role-text">CONSUMER</span>
+          <span class="user-name-label" id="user-name-text">Diego</span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================== -->
+  <!-- VISTA 1: MENÚ Y CATÁLOGO (CONSUMIDOR)          -->
+  <!-- ============================================== -->
+  <main id="vista-menu" class="layout-principal">
+    
+    <!-- Columna Izquierda: Catálogo -->
+    <section class="seccion-catalogo">
+      <div class="header-saludo">
+        <h1 id="titulo-tienda">¿Qué se te antoja?</h1>
+        <p class="subtitulo" id="subtitulo-tienda">Pide con anticipación y recoge sin hacer fila durante tu receso universitario.</p>
+      </div>
+
+      <!-- Barra de Estado de la Tienda Seleccionada -->
+      <div class="store-info-bar" id="store-info-bar">
+        <span class="store-tag" id="store-tag-status">Abierto</span>
+        <span class="store-info-item">⏱️ Prep. prom: <strong id="store-avg-time">10 min</strong></span>
+        <span class="store-info-item">📍 <span id="store-location-text">Campus</span></span>
+        <span class="store-info-item" style="cursor: pointer;" id="store-reviews-link" title="Ver opiniones">
+          ⭐ <strong id="store-rating-display">4.8</strong> (<span id="store-reviews-count">0</span> reseñas)
+        </span>
+      </div>
+
+      <!-- Buscador y Filtro Vegetariano -->
+      <div class="search-row">
+        <div class="search-wrapper">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="input-buscar" placeholder="Buscar platillo o bebida...">
+        </div>
+        <label class="vegetarian-toggle">
+          <input type="checkbox" id="chk-vegetariano">
+          <span>Solo vegetariano 🌱</span>
+        </label>
+      </div>
+
+      <!-- Píldoras de Categorías Dinámicas -->
+      <div class="pills-scroll" id="pills-container">
+        <button class="pill active" data-category="ALL">Todo</button>
+      </div>
+
+      <!-- Banner Informativo -->
+      <div class="info-banner">
+        <div class="info-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </div>
+        <div class="info-content">
+          <strong>¡Pre-ordena y recoge sin filas!</strong> Al llegar el receso, dirígete a la lonchería, muestra tu código QR y liquida tu cuenta en ventanilla.
+        </div>
+      </div>
+
+      <!-- Grid de Platillos -->
+      <div class="productos-grid" id="productos-grid"></div>
+    </section>
+
+    <!-- Columna Derecha: Panel de Carrito (Desktop) -->
+    <aside class="sidebar-pedido">
+      <div class="pedido-card">
+        <div class="pedido-header">
+          <h3>Tu pedido</h3>
+          <span class="badge-contador" id="cart-counter-badge">0 productos</span>
+        </div>
+
+        <div class="pedido-lista" id="pedido-items-lista">
+          <p class="pedido-vacio">Aún no has agregado productos a tu orden.</p>
+        </div>
+
+        <div class="instrucciones-box">
+          <label for="pickup-notes">Instrucciones o nota de receso:</label>
+          <input type="text" id="pickup-notes" placeholder="Ej. Llego 11:30 en cuanto toque el timbre">
+        </div>
+
+        <div class="pedido-total-box">
+          <span>Total</span>
+          <strong id="pedido-total-monto">$0</strong>
+        </div>
+
+        <p class="nota-recoger">Pago en ventanilla al momento de recoger</p>
+
+        <button id="btn-confirmar-orden" class="btn-confirmar" disabled>
+          Confirmar pedido &rarr;
+        </button>
+      </div>
+    </aside>
+
+    <!-- Barra Flotante Inferior (Móvil) -->
+    <div class="mobile-floating-bar" id="mobile-bar-container">
+      <button class="mobile-bar-button" id="mobile-bar-btn">
+        <span id="mobile-bar-text">Ver pedido · 0 productos · $0</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ============================================== -->
+  <!-- VISTA 2: SEGUIMIENTO EN VIVO Y QR             -->
+  <!-- ============================================== -->
+  <section id="vista-seguimiento" class="layout-seguimiento hidden">
+    <div class="seguimiento-card">
+      
+      <span class="badge-folio" id="order-badge">Pedido #---</span>
+      <h2 class="titulo-seguimiento" id="order-title">Tu pedido se está preparando</h2>
+      <p class="subtitulo-seguimiento" id="order-subtitle">Estará listo en aproximadamente -- minutos.</p>
+
+      <!-- Stepper Visual de 3 Fases -->
+      <div class="stepper">
+        <div class="step-col" id="step-recibido">
+          <div class="circulo-paso completado">
+            <div class="punto-verde"></div>
+          </div>
+          <span class="label-paso">Recibido</span>
+        </div>
+
+        <div class="linea-paso activo" id="connector-1"></div>
+
+        <div class="step-col" id="step-preparando">
+          <div class="circulo-paso en-proceso">
+            <div class="pulso-anillo"></div>
+          </div>
+          <span class="label-paso">Preparando</span>
+        </div>
+
+        <div class="linea-paso" id="connector-2"></div>
+
+        <div class="step-col" id="step-listo">
+          <div class="circulo-paso pendiente"></div>
+          <span class="label-paso">Listo para recoger</span>
+        </div>
+      </div>
+
+      <!-- Ticket con QR Real del Backend -->
+      <div class="qr-ticket">
+        <div class="qr-display" id="qr-render-box">
+          <div class="qr-loading">Cargando código QR oficial...</div>
+        </div>
+        <span class="token-texto" id="token-display">Token: ---</span>
+        <small class="qr-ayuda">Muestra este código en ventanilla para pagar y recoger</small>
+      </div>
+
+      <!-- Resumen de items -->
+      <div class="resumen-desglose" id="tracking-items-list"></div>
+
+      <div class="resumen-total-linea">
+        <span>Total a pagar en ventanilla</span>
+        <strong id="tracking-total-display">$0</strong>
+      </div>
+
+      <!-- Acciones de la orden -->
+      <div class="order-action-buttons">
+        <button id="btn-cancelar-orden" class="btn-cancelar hidden">Cancelar este pedido</button>
+        <button id="btn-calificar-orden" class="btn-calificar hidden">⭐ Calificar lonchería</button>
+      </div>
+
+      <button id="btn-volver-catalogo" class="btn-volver">Volver al menú</button>
+
+    </div>
+  </section>
+
+  <!-- ============================================== -->
+  <!-- VISTA 3: HISTORIAL "MIS PEDIDOS"               -->
+  <!-- ============================================== -->
+  <section id="vista-mis-pedidos" class="layout-historial hidden">
+    <div class="historial-container">
+      <div class="historial-header">
+        <h2>Mis pedidos realizados</h2>
+        <p class="subtitulo">Revisa tus pedidos en curso, órdenes entregadas y recupera tus fichas QR.</p>
+      </div>
+      <div id="lista-mis-pedidos" class="pedidos-cards-grid">
+        <p class="cargando-texto">Cargando tus pedidos...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== -->
+  <!-- VISTA 4: COCINA & DESPACHO (KDS & QR SCANNER)  -->
+  <!-- ============================================== -->
+  <section id="vista-cocina" class="layout-completa hidden">
+    <div class="section-top-header">
+      <div>
+        <h2>🍳 Cocina &amp; Despacho en Mostrador</h2>
+        <p class="section-subtitle">Gestión de comandas en tiempo real y validación de entregas por código QR.</p>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <span class="store-tag" id="kds-store-name">Cafetería</span>
+        <button class="btn-secondary-action" id="btn-refresh-kds">🔄 Refrescar comandas</button>
+      </div>
+    </div>
+
+    <div class="cocina-grid-layout">
+      <!-- Columna Principal: Comandas en curso -->
+      <div class="kds-container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-weight: 800; font-size: 1.2rem;">Comandas Activas (<span id="kds-count">0</span>)</h3>
+          <small style="color: var(--text-muted); font-weight: 600;">Se actualiza automáticamente</small>
+        </div>
+        <div class="kds-columns" id="kds-orders-container">
+          <p class="cargando-texto">Cargando comandas de cocina...</p>
+        </div>
+      </div>
+
+      <!-- Columna Lateral: Escáner y Canje de QR en Ventanilla -->
+      <aside>
+        <div class="qr-scanner-card">
+          <h3>📱 Validación en Ventanilla</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">
+            Ingresa o escanea el código del alumno para verificar su pedido y entregarlo.
+          </p>
+
+          <label class="form-label">Código QR / Token:</label>
+          <div class="qr-token-input-box">
+            <input type="text" id="input-qr-token" placeholder="DM-XXXXXX-XXXX">
+            <button class="btn-secondary-action" id="btn-inspect-qr">🔍 Verificar</button>
+          </div>
+
+          <!-- Previsualización de Orden Inspeccionada -->
+          <div id="qr-preview-box" class="qr-inspect-result hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <strong id="qr-prev-order" style="font-size: 0.95rem;">#---</strong>
+              <span id="qr-prev-status" class="qr-inspect-status">---</span>
+            </div>
+            <p style="font-size: 0.82rem; margin-bottom: 4px;"><strong>Cliente:</strong> <span id="qr-prev-consumer">---</span></p>
+            <p style="font-size: 0.82rem; margin-bottom: 8px;"><strong>Total a cobrar:</strong> <strong id="qr-prev-total">$0</strong></p>
+            <div id="qr-prev-items" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;"></div>
+            
+            <button class="btn-primary-action" id="btn-redeem-qr" style="width: 100%; justify-content: center;">
+              ✅ Validar y Entregar Pedido
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================================== -->
+  <!-- VISTA 5: GESTIÓN DE INVENTARIO Y MENÚ           -->
+  <!-- ============================================== -->
+  <section id="vista-inventario" class="layout-completa hidden">
+    <div class="section-top-header">
+      <div>
+        <h2>📦 Gestión de Menú, Inventario y Personal</h2>
+        <p class="section-subtitle">Administra platillos, existencias de bodega, categorías y equipo de trabajo.</p>
+      </div>
+      <div>
+        <button class="btn-primary-action" id="btn-nuevo-producto-modal">＋ Nuevo Platillo</button>
+      </div>
+    </div>
+
+    <!-- Barra de Estado de la Tienda -->
+    <div class="store-meta-box">
+      <div class="store-meta-info">
+        <div>
+          <h3 id="inv-store-name" style="font-weight: 800; font-size: 1.15rem;">Lonchería</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted);" id="inv-store-schedule">Horario: 07:00 - 19:30 | Prep. prom: 12 min</p>
+        </div>
+      </div>
+      <div class="store-status-toggle">
+        <span style="font-weight: 700; font-size: 0.88rem;">Estado de la Tienda:</span>
+        <button class="availability-pill active" id="btn-toggle-store-status">🟢 Abierta al público</button>
+        <button class="btn-secondary-action" id="btn-edit-store-info" style="margin-left: 8px;">✏️ Editar horarios</button>
+      </div>
+    </div>
+
+    <!-- Subtabs -->
+    <div class="subtabs-bar">
+      <button class="subtab-item active" data-subtab="productos">🍲 Productos &amp; Inventario</button>
+      <button class="subtab-item" data-subtab="categorias">🏷️ Categorías</button>
+      <button class="subtab-item" data-subtab="staff">👥 Personal Asignado</button>
+    </div>
+
+    <!-- Subtab 1: Productos -->
+    <div id="subtab-content-productos" class="subtab-panel">
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Platillo / Bebida</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Stock en Bodega</th>
+              <th>Disponibilidad</th>
+              <th>Tiempo Prep.</th>
+              <th style="text-align: right;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-productos-body">
+            <tr><td colspan="7" style="text-align: center;">Cargando catálogo...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Subtab 2: Categorías -->
+    <div id="subtab-content-categorias" class="subtab-panel hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h4 style="font-weight: 800;">Categorías del Menú</h4>
+        <button class="btn-secondary-action" id="btn-nueva-categoria-modal">＋ Nueva Categoría</button>
+      </div>
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre de la Categoría</th>
+              <th>Orden de Aparición</th>
+              <th style="text-align: right;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-categorias-body">
+            <tr><td colspan="4" style="text-align: center;">Cargando categorías...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Subtab 3: Staff -->
+    <div id="subtab-content-staff" class="subtab-panel hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h4 style="font-weight: 800;">Equipo de Mostrador / Cocina</h4>
+        <button class="btn-secondary-action" id="btn-nuevo-staff-modal">＋ Asignar Personal</button>
+      </div>
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Teléfono</th>
+              <th>Rol</th>
+              <th style="text-align: right;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-staff-body">
+            <tr><td colspan="6" style="text-align: center;">Cargando equipo...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================== -->
+  <!-- VISTA 6: MÉTRICAS Y ANALÍTICA DE LONCHERÍA     -->
+  <!-- ============================================== -->
+  <section id="vista-metricas" class="layout-completa hidden">
+    <div class="section-top-header">
+      <div>
+        <h2>📊 Analítica &amp; Métricas de Lonchería</h2>
+        <p class="section-subtitle">Rendimiento diario, recaudación, productos estrella y alertas de stock bajo.</p>
+      </div>
+      <button class="btn-secondary-action" id="btn-refresh-metricas">🔄 Actualizar datos</button>
+    </div>
+
+    <!-- Tarjetas de Estadísticas Principales -->
+    <div class="metrics-cards-grid">
+      <div class="metric-stat-card">
+        <div class="metric-stat-header">
+          <span class="metric-stat-title">Ingresos de Hoy</span>
+          <span class="metric-stat-icon">💰</span>
+        </div>
+        <div class="metric-stat-value" id="metric-revenue">$0</div>
+        <div class="metric-stat-sub">Órdenes cobradas y activas</div>
+      </div>
+
+      <div class="metric-stat-card">
+        <div class="metric-stat-header">
+          <span class="metric-stat-title">Pedidos Totales Hoy</span>
+          <span class="metric-stat-icon">📦</span>
+        </div>
+        <div class="metric-stat-value" id="metric-orders-count">0</div>
+        <div class="metric-stat-sub">Flujo total del día</div>
+      </div>
+
+      <div class="metric-stat-card">
+        <div class="metric-stat-header">
+          <span class="metric-stat-title">Satisfacción Promedio</span>
+          <span class="metric-stat-icon">⭐</span>
+        </div>
+        <div class="metric-stat-value" id="metric-rating">0.0</div>
+        <div class="metric-stat-sub"><span id="metric-reviews-count">0</span> reseñas de alumnos</div>
+      </div>
+
+      <div class="metric-stat-card">
+        <div class="metric-stat-header">
+          <span class="metric-stat-title">Alertas de Stock Bajo</span>
+          <span class="metric-stat-icon">⚠️</span>
+        </div>
+        <div class="metric-stat-value" id="metric-low-stock-count" style="color: var(--danger);">0</div>
+        <div class="metric-stat-sub">Platillos con 5 o menos piezas</div>
+      </div>
+    </div>
+
+    <!-- Desgloses Secundarios -->
+    <div class="metrics-details-grid">
+      <!-- Desglose por Estados -->
+      <div class="panel-card">
+        <h4>📋 Estado de Pedidos en la Lonchería</h4>
+        <div id="metric-status-bars">
+          <!-- Generado dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Top 5 Productos más Vendidos -->
+      <div class="panel-card">
+        <h4>🏆 Top 5 Productos Más Vendidos</h4>
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Platillo</th>
+                <th>Piezas Vendidas</th>
+                <th>Total Facturado</th>
+              </tr>
+            </thead>
+            <tbody id="metric-top-products-body">
+              <tr><td colspan="3" style="text-align: center;">Sin ventas registradas aún.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla de Alertas de Stock Bajo -->
+    <div class="panel-card" style="margin-top: 24px;">
+      <h4 style="color: var(--danger);">⚠️ Productos con Stock Crítico para Reabastecer</h4>
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Platillo</th>
+              <th>Stock Actual</th>
+              <th>Estado</th>
+              <th style="text-align: right;">Acción Inmediata</th>
+            </tr>
+          </thead>
+          <tbody id="metric-low-stock-body">
+            <tr><td colspan="5" style="text-align: center;">Todos los productos cuentan con inventario suficiente.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================== -->
+  <!-- VISTA 7: PANEL DE ADMINISTRACIÓN GLOBAL/CAMPUS -->
+  <!-- ============================================== -->
+  <section id="vista-admin" class="layout-completa hidden">
+    <div class="section-top-header">
+      <div>
+        <h2>🏛️ Panel de Administración Universitaria</h2>
+        <p class="section-subtitle">Gestión global de sedes académicas, concesiones de loncherías y cuentas de usuario.</p>
+      </div>
+      <button class="btn-secondary-action" id="btn-refresh-admin">🔄 Refrescar datos</button>
+    </div>
+
+    <!-- Resumen Global del Sistema -->
+    <div class="metrics-cards-grid" id="admin-system-metrics">
+      <div class="metric-stat-card">
+        <div class="metric-stat-title">Campus Universitarios</div>
+        <div class="metric-stat-value" id="sys-campuses-count">0</div>
+      </div>
+      <div class="metric-stat-card">
+        <div class="metric-stat-title">Loncherías Totales</div>
+        <div class="metric-stat-value" id="sys-stores-count">0</div>
+        <div class="metric-stat-sub"><span id="sys-stores-open">0</span> operando ahora</div>
+      </div>
+      <div class="metric-stat-card">
+        <div class="metric-stat-title">Alumnos Registrados</div>
+        <div class="metric-stat-value" id="sys-consumers-count">0</div>
+      </div>
+      <div class="metric-stat-card">
+        <div class="metric-stat-title">Facturación Global</div>
+        <div class="metric-stat-value" id="sys-revenue-total">$0</div>
+        <div class="metric-stat-sub"><span id="sys-orders-total">0</span> órdenes completadas</div>
+      </div>
+    </div>
+
+    <!-- Subtabs Admin -->
+    <div class="subtabs-bar">
+      <button class="subtab-item active" data-admintab="campuses">🏫 Campus</button>
+      <button class="subtab-item" data-admintab="tiendas">🏪 Loncherías</button>
+      <button class="subtab-item" data-admintab="usuarios">👥 Usuarios del Sistema</button>
+    </div>
+
+    <!-- Admin Panel: Campus -->
+    <div id="admintab-content-campuses" class="admin-panel-sub">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h4 style="font-weight: 800;">Sedes y Facultades Universitarias</h4>
+        <button class="btn-primary-action" id="btn-nuevo-campus-modal">＋ Agregar Campus</button>
+      </div>
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre de la Universidad / Sede</th>
+              <th>Código</th>
+              <th>Dirección</th>
+              <th>Ciudad</th>
+              <th style="text-align: right;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-admin-campuses-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Admin Panel: Tiendas -->
+    <div id="admintab-content-tiendas" class="admin-panel-sub hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h4 style="font-weight: 800;">Concesiones de Loncherías por Campus</h4>
+        <button class="btn-primary-action" id="btn-nueva-tienda-modal">＋ Registrar Lonchería</button>
+      </div>
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Lonchería</th>
+              <th>Campus</th>
+              <th>Propietario</th>
+              <th>Horario</th>
+              <th>Estado</th>
+              <th style="text-align: right;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-admin-stores-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Admin Panel: Usuarios -->
+    <div id="admintab-content-usuarios" class="admin-panel-sub hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h4 style="font-weight: 800;">Directorio de Usuarios</h4>
+        <button class="btn-primary-action" id="btn-nuevo-usuario-modal">＋ Crear Usuario</button>
+      </div>
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Rol</th>
+              <th>Campus</th>
+              <th>Matrícula / ID</th>
+              <th>Estado</th>
+              <th style="text-align: right;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-admin-users-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================== -->
+  <!-- MODALES DE LA APLICACIÓN                       -->
+  <!-- ============================================== -->
+
+  <!-- 1. Modal de Usuario, Roles y Autenticación -->
+  <div class="modal-backdrop hidden" id="modal-user-session">
+    <div class="modal-sheet modal-dialog modal-large">
+      <div class="modal-top">
+        <h3>Sesión &amp; Selector de Roles</h3>
+        <button class="modal-close-btn" id="btn-cerrar-user-modal">&times;</button>
+      </div>
+
+      <!-- Tarjeta de Usuario Actual -->
+      <div style="background-color: #f4f5f7; border-radius: 12px; padding: 14px; margin-bottom: 16px; display: flex; align-items: center; gap: 14px;">
+        <div class="user-avatar" id="modal-curr-avatar" style="width: 46px; height: 46px; font-size: 1.1rem;">UT</div>
+        <div style="flex: 1;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <strong id="modal-curr-name" style="font-size: 1rem;">Usuario</strong>
+            <span class="role-badge-tag role-CONSUMER" id="modal-curr-role">CONSUMER</span>
+          </div>
+          <p id="modal-curr-email" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">correo@unam.mx</p>
+          <p id="modal-curr-campus" style="font-size: 0.78rem; color: var(--primary); font-weight: 700;">Campus CU</p>
+        </div>
+        <button class="btn-danger-action" id="btn-logout" title="Cerrar sesión">Salir</button>
+      </div>
+
+      <!-- Subtabs del Modal de Sesión -->
+      <div class="subtabs-bar" style="margin-bottom: 14px;">
+        <button class="subtab-item active" data-usertab="quick">⚡ Cambio Rápido de Cuenta</button>
+        <button class="subtab-item" data-usertab="login">🔑 Iniciar Sesión</button>
+        <button class="subtab-item" data-usertab="register">📝 Registrar Alumno</button>
+      </div>
+
+      <!-- Pestaña 1: Cuentas Rápidas de Prueba -->
+      <div id="usertab-content-quick">
+        <p style="font-size: 0.8rem; color: var(--text-muted);">
+          Haz clic en cualquiera de las cuentas precargadas en la base de datos para simular su rol de inmediato:
+        </p>
+        <div class="quick-users-list">
+          <div class="quick-user-card" onclick="loginRapido('diego.campos@alumnos.unam.mx')">
+            <span class="role-badge-tag role-CONSUMER">CONSUMER</span>
+            <div class="quick-user-name">Diego Campos</div>
+            <div class="quick-user-sub">Estudiante · UNAM CU</div>
+          </div>
+          <div class="quick-user-card" onclick="loginRapido('carlos.tapia@alumnos.ipn.mx')">
+            <span class="role-badge-tag role-CONSUMER">CONSUMER</span>
+            <div class="quick-user-name">Carlos Tapia</div>
+            <div class="quick-user-sub">Estudiante · IPN Zacatenco</div>
+          </div>
+          <div class="quick-user-card" onclick="loginRapido('cafeteria.ciencias@dailymeal.edu.mx')">
+            <span class="role-badge-tag role-STORE_OWNER">STORE_OWNER</span>
+            <div class="quick-user-name">Maricela Ortiz</div>
+            <div class="quick-user-sub">Dueña · Cafetería Ciencias</div>
+          </div>
+          <div class="quick-user-card" onclick="loginRapido('staff.ciencias@dailymeal.edu.mx')">
+            <span class="role-badge-tag role-STORE_STAFF">STORE_STAFF</span>
+            <div class="quick-user-name">Juan Pablo Ríos</div>
+            <div class="quick-user-sub">Staff · Cafetería Ciencias</div>
+          </div>
+          <div class="quick-user-card" onclick="loginRapido('taqueria.ingenieria@dailymeal.edu.mx')">
+            <span class="role-badge-tag role-STORE_OWNER">STORE_OWNER</span>
+            <div class="quick-user-name">Héctor Mendoza</div>
+            <div class="quick-user-sub">Dueño · Taquería Ingeniería</div>
+          </div>
+          <div class="quick-user-card" onclick="loginRapido('baguettes.zac@dailymeal.edu.mx')">
+            <span class="role-badge-tag role-STORE_OWNER">STORE_OWNER</span>
+            <div class="quick-user-name">Patricia Navarro</div>
+            <div class="quick-user-sub">Dueña · Baguettes Zacatenco</div>
+          </div>
+          <div class="quick-user-card" onclick="loginRapido('admin.cu@dailymeal.edu.mx')">
+            <span class="role-badge-tag role-CAMPUS_ADMIN">CAMPUS_ADMIN</span>
+            <div class="quick-user-name">Mtra. Gabriela Fuentes</div>
+            <div class="quick-user-sub">Admin Campus CU</div>
+          </div>
+          <div class="quick-user-card" onclick="loginRapido('superadmin@dailymeal.edu.mx')">
+            <span class="role-badge-tag role-SUPER_ADMIN">SUPER_ADMIN</span>
+            <div class="quick-user-name">Ing. Roberto Saldaña</div>
+            <div class="quick-user-sub">Administrador Global</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pestaña 2: Login Convencional -->
+      <div id="usertab-content-login" class="hidden">
+        <form id="form-login" onsubmit="event.preventDefault(); submitLogin();">
+          <div class="form-grid single-col" style="margin-top: 10px;">
+            <div class="form-group">
+              <label class="form-label">Correo Electrónico:</label>
+              <input type="email" id="login-email" class="form-input" placeholder="ejemplo@alumnos.unam.mx" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Contraseña:</label>
+              <input type="password" id="login-password" class="form-input" placeholder="Tu contraseña" required>
+            </div>
+          </div>
+          <div class="form-actions-row">
+            <button type="submit" class="btn-primary-action">Iniciar Sesión</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Pestaña 3: Registro de Consumidor -->
+      <div id="usertab-content-register" class="hidden">
+        <form id="form-register" onsubmit="event.preventDefault(); submitRegister();">
+          <div class="form-grid" style="margin-top: 10px;">
+            <div class="form-group">
+              <label class="form-label">Nombre Completo:</label>
+              <input type="text" id="reg-name" class="form-input" placeholder="Mariana López" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Correo Institucional:</label>
+              <input type="email" id="reg-email" class="form-input" placeholder="mariana@alumnos.unam.mx" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Contraseña:</label>
+              <input type="password" id="reg-password" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Campus Universitario:</label>
+              <select id="reg-campus" class="form-select" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Teléfono Móvil:</label>
+              <input type="text" id="reg-phone" class="form-input" placeholder="55-1122-3344">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Matrícula o N° Cuenta:</label>
+              <input type="text" id="reg-matricula" class="form-input" placeholder="319405812">
+            </div>
+          </div>
+          <div class="form-actions-row">
+            <button type="submit" class="btn-primary-action">Registrar Cuenta</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2. Modal de Reseñas de la Tienda -->
+  <div class="modal-backdrop hidden" id="modal-store-reviews">
+    <div class="modal-sheet modal-dialog modal-large">
+      <div class="modal-top">
+        <div>
+          <h3>Opiniones y Calificaciones</h3>
+          <p id="reviews-store-title" style="font-size: 0.82rem; color: var(--text-muted);">Cafetería</p>
+        </div>
+        <button class="modal-close-btn" id="btn-cerrar-reviews-modal">&times;</button>
+      </div>
+      <div id="store-reviews-list-container" style="max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+        <p class="cargando-texto">Cargando opiniones...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Modal de Calificar Pedido (Estrellas) -->
+  <div class="modal-backdrop hidden" id="modal-review">
+    <div class="modal-sheet modal-dialog">
+      <div class="modal-top">
+        <h3>Calificar pedido</h3>
+        <button class="modal-close-btn" id="btn-cerrar-review">&times;</button>
+      </div>
+      <p style="font-size: 0.88rem; color: #5e6c84; margin-bottom: 14px;">¿Cómo estuvo tu comida y la atención en la lonchería?</p>
+      
+      <div class="star-rating" id="star-rating-box">
+        <span class="star active" data-value="1">★</span>
+        <span class="star active" data-value="2">★</span>
+        <span class="star active" data-value="3">★</span>
+        <span class="star active" data-value="4">★</span>
+        <span class="star active" data-value="5">★</span>
+      </div>
+
+      <textarea id="review-comment" class="review-textarea" rows="3" placeholder="Comentario (ej. Estaba delicioso y me atendieron súper rápido)"></textarea>
+      <button class="btn-confirmar" id="btn-enviar-review">Publicar calificación</button>
+    </div>
+  </div>
+
+  <!-- 4. Modal para Crear/Editar Producto -->
+  <div class="modal-backdrop hidden" id="modal-product-form">
+    <div class="modal-sheet modal-dialog modal-large">
+      <div class="modal-top">
+        <h3 id="modal-product-title">Nuevo Platillo o Bebida</h3>
+        <button class="modal-close-btn" id="btn-cerrar-product-modal">&times;</button>
+      </div>
+      <form id="form-producto" onsubmit="event.preventDefault(); guardarProducto();">
+        <input type="hidden" id="prod-id">
+        <div class="form-grid">
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label class="form-label">Nombre del Platillo:</label>
+            <input type="text" id="prod-name" class="form-input" placeholder="Ej. Chilaquiles suizos con pollo" required>
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label class="form-label">Descripción:</label>
+            <input type="text" id="prod-desc" class="form-input" placeholder="Ingredientes y detalles">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Categoría:</label>
+            <select id="prod-cat-select" class="form-select" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Precio ($ MXN):</label>
+            <input type="number" id="prod-price" class="form-input" step="0.5" min="1" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stock en Bodega:</label>
+            <input type="number" id="prod-stock" class="form-input" min="0" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Minutos de Preparación:</label>
+            <input type="number" id="prod-prep" class="form-input" min="1" value="10" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Calorías (kcal):</label>
+            <input type="number" id="prod-calories" class="form-input" min="0" placeholder="Opcional">
+          </div>
+          <div class="form-group" style="justify-content: center;">
+            <label class="vegetarian-toggle" style="margin-top: 20px;">
+              <input type="checkbox" id="prod-is-veg">
+              <span>Opción Vegetariana 🌱</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-actions-row">
+          <button type="button" class="btn-secondary-action" id="btn-cancelar-prod">Cancelar</button>
+          <button type="submit" class="btn-primary-action">Guardar Platillo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Modal para Crear Categoría -->
+  <div class="modal-backdrop hidden" id="modal-category-form">
+    <div class="modal-sheet modal-dialog">
+      <div class="modal-top">
+        <h3>Nueva Categoría de Menú</h3>
+        <button class="modal-close-btn" id="btn-cerrar-cat-modal">&times;</button>
+      </div>
+      <form id="form-categoria" onsubmit="event.preventDefault(); guardarCategoria();">
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label class="form-label">Nombre de la Categoría:</label>
+          <input type="text" id="cat-name-input" class="form-input" placeholder="Ej. Desayunos / Bebidas Calientes" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Orden de Visualización:</label>
+          <input type="number" id="cat-order-input" class="form-input" value="1" min="0">
+        </div>
+        <div class="form-actions-row">
+          <button type="submit" class="btn-primary-action">Crear Categoría</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Modal para Asignar Personal (Staff) -->
+  <div class="modal-backdrop hidden" id="modal-staff-form">
+    <div class="modal-sheet modal-dialog">
+      <div class="modal-top">
+        <h3>Asignar Personal a la Lonchería</h3>
+        <button class="modal-close-btn" id="btn-cerrar-staff-modal">&times;</button>
+      </div>
+      <form id="form-staff" onsubmit="event.preventDefault(); asignarStaff();">
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label class="form-label">Seleccionar Usuario:</label>
+          <select id="staff-user-select" class="form-select" required></select>
+        </div>
+        <div class="form-actions-row">
+          <button type="submit" class="btn-primary-action">Asignar a Tienda</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. Modal para Crear Campus -->
+  <div class="modal-backdrop hidden" id="modal-campus-form">
+    <div class="modal-sheet modal-dialog">
+      <div class="modal-top">
+        <h3>Nuevo Campus Universitario</h3>
+        <button class="modal-close-btn" id="btn-cerrar-campus-modal">&times;</button>
+      </div>
+      <form id="form-campus" onsubmit="event.preventDefault(); guardarCampus();">
+        <div class="form-group" style="margin-bottom: 10px;">
+          <label class="form-label">Nombre del Campus:</label>
+          <input type="text" id="camp-name" class="form-input" placeholder="Universidad Autónoma..." required>
+        </div>
+        <div class="form-group" style="margin-bottom: 10px;">
+          <label class="form-label">Código Único:</label>
+          <input type="text" id="camp-code" class="form-input" placeholder="UAM-IZT" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 10px;">
+          <label class="form-label">Dirección:</label>
+          <input type="text" id="camp-addr" class="form-input" placeholder="Av. Principal #100" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ciudad:</label>
+          <input type="text" id="camp-city" class="form-input" placeholder="Ciudad de México" required>
+        </div>
+        <div class="form-actions-row">
+          <button type="submit" class="btn-primary-action">Crear Campus</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. Modal para Crear Lonchería (Admin) -->
+  <div class="modal-backdrop hidden" id="modal-store-form">
+    <div class="modal-sheet modal-dialog modal-large">
+      <div class="modal-top">
+        <h3>Registrar Nueva Lonchería</h3>
+        <button class="modal-close-btn" id="btn-cerrar-store-modal">&times;</button>
+      </div>
+      <form id="form-tienda" onsubmit="event.preventDefault(); guardarNuevaTienda();">
+        <div class="form-grid">
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label class="form-label">Nombre del Establecimiento:</label>
+            <input type="text" id="store-new-name" class="form-input" placeholder="Cafetería Central de Biblioteca" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Campus:</label>
+            <select id="store-new-campus" class="form-select" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dueño / Concesionario:</label>
+            <select id="store-new-owner" class="form-select" required></select>
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label class="form-label">Ubicación física en el campus:</label>
+            <input type="text" id="store-new-loc" class="form-input" placeholder="Edificio C, Planta Baja" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hora Apertura:</label>
+            <input type="time" id="store-new-open" class="form-input" value="07:00" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hora Cierre:</label>
+            <input type="time" id="store-new-close" class="form-input" value="19:00" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tiempo Prep. Promedio (min):</label>
+            <input type="number" id="store-new-prep" class="form-input" value="12" min="1" required>
+          </div>
+        </div>
+        <div class="form-actions-row">
+          <button type="submit" class="btn-primary-action">Registrar Lonchería</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 9. Modal para Crear Usuario (Admin) -->
+  <div class="modal-backdrop hidden" id="modal-user-form">
+    <div class="modal-sheet modal-dialog modal-large">
+      <div class="modal-top">
+        <h3>Crear Usuario en el Sistema</h3>
+        <button class="modal-close-btn" id="btn-cerrar-newuser-modal">&times;</button>
+      </div>
+      <form id="form-newuser" onsubmit="event.preventDefault(); guardarNuevoUsuario();">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Nombre Completo:</label>
+            <input type="text" id="nu-name" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Correo:</label>
+            <input type="email" id="nu-email" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contraseña:</label>
+            <input type="password" id="nu-pass" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Rol:</label>
+            <select id="nu-role" class="form-select" required>
+              <option value="CONSUMER">CONSUMER (Alumno / Docente)</option>
+              <option value="STORE_STAFF">STORE_STAFF (Personal mostrador)</option>
+              <option value="STORE_OWNER">STORE_OWNER (Dueño concesión)</option>
+              <option value="CAMPUS_ADMIN">CAMPUS_ADMIN (Admin de Campus)</option>
+              <option value="SUPER_ADMIN">SUPER_ADMIN (Global)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Campus:</label>
+            <select id="nu-campus" class="form-select"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Teléfono:</label>
+            <input type="text" id="nu-phone" class="form-input" placeholder="55-0000-0000">
+          </div>
+        </div>
+        <div class="form-actions-row">
+          <button type="submit" class="btn-primary-action">Crear Usuario</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 10. Modal Carrito Móvil -->
+  <div class="modal-backdrop hidden" id="modal-mobile-cart">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h3>Tu pedido</h3>
+        <button class="modal-close-btn" id="btn-cerrar-modal">&times;</button>
+      </div>
+      <div class="modal-items-container" id="modal-items-list"></div>
+      <div class="instrucciones-box" style="margin-bottom: 12px;">
+        <label for="pickup-notes-mobile">Instrucciones o nota de receso:</label>
+        <input type="text" id="pickup-notes-mobile" placeholder="Ej. Sin cebolla / Llego 11:30">
+      </div>
+      <div class="pedido-total-box" style="margin-bottom: 16px;">
+        <span>Total</span>
+        <strong id="modal-total-monto">$0</strong>
+      </div>
+      <button class="btn-confirmar" id="btn-confirmar-modal">Confirmar pedido &rarr;</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
