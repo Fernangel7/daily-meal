@@ -1,4 +1,4 @@
-# 🍽️ Daily Meal — University Food Ordering & Campus Dining API
+# Daily Meal — University Food Ordering & Campus Dining API
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
@@ -9,20 +9,20 @@
 
 ---
 
-## ✨ Features
+## Features
 
-- 🔐 **Authentication & RBAC** — JWT-based auth (`@fastify/jwt`) with `bcryptjs` password hashing and role-based authorization middleware.
-- 🏫 **Multi-Campus & Store Management** — Manage university campuses, campus stores, categories, and product catalogs.
-- 🛒 **Order Lifecycle** — End-to-end order creation, status tracking, and pickup verification.
-- 📱 **QR Code Pickup** — Automatic QR code generation (`qrcode`) and validation for fast, contactless order pickup.
-- ⭐ **Reviews & Ratings** — Customer reviews and ratings for campus stores and meals.
-- 📊 **Metrics & Analytics** — Store and platform-level metrics endpoints.
-- 📖 **Interactive API Docs** — Built-in Swagger / OpenAPI UI via `@fastify/swagger` and `@fastify/swagger-ui`.
-- 🖥️ **Web Client** — Static frontend served directly from `frontend/`.
+- **Authentication & RBAC** — JWT-based auth (`@fastify/jwt`) with `bcryptjs` password hashing and role-based authorization middleware.
+- **Multi-Campus & Store Management** — Manage university campuses, campus stores, categories, and product catalogs.
+- **Order Lifecycle** — End-to-end order creation, status tracking, and pickup verification.
+- **QR Code Pickup** — Automatic QR code generation (`qrcode`) and validation for fast, contactless order pickup.
+- **Reviews & Ratings** — Customer reviews and ratings for campus stores and meals.
+- **Metrics & Analytics** — Store and platform-level metrics endpoints.
+- **Interactive API Docs** — Built-in Swagger / OpenAPI UI via `@fastify/swagger` and `@fastify/swagger-ui`.
+- **Web Client** — Static frontend served directly from `frontend/`.
 
 ---
 
-## 🗂️ Project Structure
+## Project Structure
 
 ```text
 daily-meal/
@@ -48,7 +48,7 @@ daily-meal/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone & Install
 
@@ -85,7 +85,7 @@ Once running, visit:
 
 ---
 
-## 📚 Documentation
+## Documentation
 
 - [API Documentation](docs/API_DOCUMENTATION.md)
 - [Database Schema](docs/DATABASE_SCHEMA.md)
@@ -93,6 +93,6 @@ Once running, visit:
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
